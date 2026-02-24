@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figurative Language Quiz | 8th Grade ELA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --card: #1e2230;
+    --border: #2a2f42;
+    --accent: #f7c948;
+    --accent2: #4fd1c5;
+    --accent3: #f87171;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --correct: #34d399;
+    --wrong: #f87171;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(247,201,72,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(247,201,72,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    margin-bottom: 32px;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Score tracker */
+  .score-strip {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.7s 0.15s ease both;
+  }
+
+  .score-chip {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .score-chip .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .score-chip .label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'DM Mono', monospace;
+    margin-top: 2px;
+  }
+
+  .score-chip.correct .num { color: var(--correct); }
+  .score-chip.wrong .num { color: var(--wrong); }
+  .score-chip.total .num { color: var(--accent); }
+
+  /* Question card */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+    animation: slideUp 0.4s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .question-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+
+  .standard-tag {
+    float: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--surface);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    margin-left: 12px;
+    margin-bottom: 8px;
+  }
+
+  .question-text {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 400;
+    margin-bottom: 8px;
+    clear: right;
+  }
+
+  .excerpt {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #b0b8d1;
+    font-style: italic;
+    margin: 16px 0 24px;
+  }
+
+  /* Options */
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option:hover:not(.disabled) {
+    border-color: var(--accent);
+    background: #1e2230;
+    transform: translateX(4px);
+  }
+
+  .option-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--border);
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.2s;
+  }
+
+  .option.selected {
+    border-color: var(--accent);
+    background: rgba(247,201,72,0.07);
+  }
+
+  .option.selected .option-letter {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .option.correct {
+    border-color: var(--correct) !important;
+    background: rgba(52,211,153,0.07) !important;
+  }
+
+  .option.correct .option-letter {
+    background: var(--correct) !important;
+    color: var(--bg);
+  }
+
+  .option.wrong {
+    border-color: var(--wrong) !important;
+    background: rgba(248,113,113,0.07) !important;
+  }
+
+  .option.wrong .option-letter {
+    background: var(--wrong) !important;
+    color: var(--bg);
+  }
+
+  .option.disabled { cursor: default; }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: slideUp 0.3s ease both;
+    display: none;
+  }
+
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: rgba(52,211,153,0.1); border: 1px solid var(--correct); color: var(--correct); }
+  .feedback.wrong-fb { background: rgba(248,113,113,0.1); border: 1px solid var(--wrong); color: #f8a0a0; }
+
+  .feedback strong { display: block; font-size: 15px; margin-bottom: 4px; }
+
+  /* Nav buttons */
+  .nav-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover { background: #f5d56a; transform: translateY(-1px); box-shadow: 0 8px 20px rgba(247,201,72,0.3); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Results screen */
+  .results {
+    text-align: center;
+    padding: 48px 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    animation: slideUp 0.5s ease both;
+    display: none;
+  }
+
+  .results.show { display: block; }
+
+  .grade-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    background: rgba(247,201,72,0.07);
+    box-shadow: 0 0 40px rgba(247,201,72,0.2);
+  }
+
+  .grade-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .grade-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .results h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .results p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 420px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0 32px;
+    text-align: left;
+  }
+
+  .result-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .result-item .ri-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .result-item .ri-val {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .shake {
+    animation: shake 0.4s ease both;
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  /* Hidden */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="badge">CC.1.3.8.A · Pennsylvania 8th Grade ELA</div>
+    <h1>Figurative<br><span>Language</span></h1>
+    <p class="subtitle">15 Questions · Simile · Metaphor · Personification · Allusion · Hyperbole & More</p>
+  </div>
+
+  <div id="quizArea">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="qLabel">Question 1 of 15</span>
+        <span id="qType">—</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:6.67%"></div>
+      </div>
+    </div>
+
+    <div class="score-strip">
+      <div class="score-chip correct">
+        <div class="num" id="correctCount">0</div>
+        <div class="label">Correct</div>
+      </div>
+      <div class="score-chip wrong">
+        <div class="num" id="wrongCount">0</div>
+        <div class="label">Incorrect</div>
+      </div>
+      <div class="score-chip total">
+        <div class="num" id="totalCount">0</div>
+        <div class="label">Answered</div>
+      </div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;">
+        <div class="question-type" id="qTypeTag">—</div>
+        <div class="standard-tag" id="standardTag">—</div>
+      </div>
+      <div class="question-text" id="questionText"></div>
+      <div class="excerpt hidden" id="excerptBlock"></div>
+      <div class="options" id="optionsGrid"></div>
+      <div class="feedback" id="feedbackBox"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-outline" id="skipBtn" onclick="skipQuestion()">Skip</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <div class="results" id="resultsPanel">
+    <div class="grade-circle">
+      <div class="grade-pct" id="resPct">—</div>
+      <div class="grade-label">Score</div>
+    </div>
+    <h2 id="resHeading">—</h2>
+    <p id="resMsg">—</p>
+    <div class="results-grid">
+      <div class="result-item"><div class="ri-label">Correct</div><div class="ri-val" id="resCor">—</div></div>
+      <div class="result-item"><div class="ri-label">Incorrect</div><div class="ri-val" id="resWrong">—</div></div>
+      <div class="result-item"><div class="ri-label">Skipped</div><div class="ri-val" id="resSkip">—</div></div>
+      <div class="result-item"><div class="ri-label">PA Standard</div><div class="ri-val" style="font-size:13px">CC.1.3.8.A</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="restartQuiz()">Retake Quiz</button>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    type: "Simile",
+    standard: "CC.1.3.8.A",
+    question: "Which sentence contains a simile?",
+    excerpt: null,
+    options: [
+      "The moon is a ghostly galleon tossed upon cloudy seas.",
+      "Her laughter rang like silver bells through the empty hallway.",
+      "Time is a thief that steals your best memories.",
+      "The angry clouds spilled their tears on the city below."
+    ],
+    answer: 1,
+    feedback: "A simile uses <em>like</em> or <em>as</em> to compare two unlike things. 'Like silver bells' is a direct comparison using <em>like</em>. The other options are a metaphor, another metaphor, and personification."
+  },
+  {
+    type: "Metaphor",
+    standard: "CC.1.3.8.A",
+    question: "Read the excerpt below. What figurative device is being used?",
+    excerpt: '"Life is a highway, and I want to ride it all night long."',
+    options: [
+      "Simile, because it compares two things",
+      "Hyperbole, because it exaggerates riding all night",
+      "Metaphor, because it directly states life is a highway",
+      "Alliteration, because of the repeated sounds"
+    ],
+    answer: 2,
+    feedback: "A metaphor directly equates two unlike things without using <em>like</em> or <em>as</em>. 'Life IS a highway' — not 'life is LIKE a highway' — makes this a metaphor."
+  },
+  {
+    type: "Personification",
+    standard: "CC.1.3.8.A",
+    question: "Which sentence uses personification?",
+    excerpt: null,
+    options: [
+      "The test was as hard as climbing Everest.",
+      "He was a lion on the basketball court.",
+      "The wind whispered secrets through the pine trees.",
+      "She ran incredibly fast during the race."
+    ],
+    answer: 2,
+    feedback: "Personification gives human qualities to non-human things. Wind cannot literally 'whisper' — that's a human action being given to a natural phenomenon."
+  },
+  {
+    type: "Hyperbole",
+    standard: "CC.1.3.8.A",
+    question: "Identify the hyperbole in the following excerpt:",
+    excerpt: '"I have told you a million times to clean your room! I am so hungry I could eat an entire elephant. This math homework is literally killing me."',
+    options: [
+      "Only 'I have told you a million times' — the rest are literal",
+      "Only 'this math homework is literally killing me'",
+      "All three phrases are hyperboles",
+      "None of these — hyperbole requires 'like' or 'as'"
+    ],
+    answer: 2,
+    feedback: "All three are hyperboles — deliberate, dramatic exaggerations not meant to be taken literally. No one told anyone a million times, no one eats an elephant, and homework does not cause death. Hyperbole does NOT require 'like' or 'as.'"
+  },
+  {
+    type: "Allusion",
+    standard: "CC.1.3.8.A",
+    question: "Read the following sentence. Which type of figurative language is used?",
+    excerpt: '"Even after winning the championship, Coach Davis knew this team\'s story was far from over — this was just their David and Goliath moment, not the end."',
+    options: [
+      "Metaphor",
+      "Allusion",
+      "Irony",
+      "Onomatopoeia"
+    ],
+    answer: 1,
+    feedback: "An allusion is an indirect reference to a well-known person, place, text, or event. 'David and Goliath' references the biblical story of an underdog defeating a powerful opponent, drawing a parallel to the team's situation."
+  },
+  {
+    type: "Onomatopoeia",
+    standard: "CC.1.3.8.A",
+    question: "Which sentence best demonstrates onomatopoeia?",
+    excerpt: null,
+    options: [
+      "The storm was a raging monster.",
+      "She sighed deeply and looked away.",
+      "The bees buzzed lazily past the sunflowers while the creek gurgled below.",
+      "His lie was as obvious as a neon sign."
+    ],
+    answer: 2,
+    feedback: "Onomatopoeia uses words that phonetically imitate the sound they describe. 'Buzzed' sounds like bees buzzing; 'gurgled' mimics the sound of flowing water. Both are examples in the same sentence."
+  },
+  {
+    type: "Alliteration",
+    standard: "CC.1.3.8.A",
+    question: "Which phrase is the strongest example of alliteration?",
+    excerpt: null,
+    options: [
+      "Peter Piper picked a peck of pickled peppers",
+      "Roses are red, violets are blue",
+      "The sun slowly set beyond the mountains",
+      "She sells seashells by the sea"
+    ],
+    answer: 3,
+    feedback: "Alliteration is the repetition of the same initial consonant sound in closely connected words. Option D ('she sells seashells by the sea') has the /s/ sound repeated 6 times. Option A also uses alliteration with /p/, but D is more concentrated and is the classic example."
+  },
+  {
+    type: "Imagery",
+    standard: "CC.1.3.8.A",
+    question: "Read the passage. Which sensory details make this passage an example of strong imagery?",
+    excerpt: '"The market smelled of overripe mangoes and grilled corn. Vendors shouted over one another while the afternoon sun baked the cobblestones and children ran barefoot, their laughter cutting through the heat."',
+    options: [
+      "Only visual details (sun baking cobblestones)",
+      "Only auditory details (vendors shouting, laughter)",
+      "Only smell (overripe mangoes, grilled corn)",
+      "Multiple senses: smell, sight, sound, and touch"
+    ],
+    answer: 3,
+    feedback: "Strong imagery appeals to multiple senses. This passage includes smell (mangoes, grilled corn), sight (vendors, children, sun, cobblestones), sound (shouting, laughter), and implied heat touching the skin — that's multisensory imagery at work."
+  },
+  {
+    type: "Irony",
+    standard: "CC.1.3.8.A",
+    question: "Which example best illustrates verbal irony (sarcasm)?",
+    excerpt: null,
+    options: [
+      "The fire station burned down.",
+      "'Oh great, another Monday,' she said, dragging herself out of bed.",
+      "He expected a surprise party, but no one showed up.",
+      "The lifeguard drowned on his day off."
+    ],
+    answer: 1,
+    feedback: "Verbal irony occurs when what is said is the opposite of what is meant. Saying 'Oh great, another Monday' while dragging yourself out of bed clearly means the opposite of 'great.' Options A and D are situational irony; Option C is dramatic irony."
+  },
+  {
+    type: "Extended Metaphor",
+    standard: "CC.1.3.8.A",
+    question: "Read the passage. What literary device is being used across the entire excerpt?",
+    excerpt: '"School is a marathon, not a sprint. Some students start fast and burn out early. Others pace themselves, conserving energy for the hills ahead. The best athletes know that finishing the race matters more than leading at mile one."',
+    options: [
+      "Simile",
+      "Allusion",
+      "Extended metaphor",
+      "Hyperbole"
+    ],
+    answer: 2,
+    feedback: "An extended metaphor sustains a single metaphor across multiple sentences or an entire passage. Here, school is consistently compared to a marathon throughout — not just in one phrase — making it extended."
+  },
+  {
+    type: "Symbol",
+    standard: "CC.1.3.8.A",
+    question: "In literature, a dove most commonly symbolizes:",
+    excerpt: null,
+    options: [
+      "War and conflict",
+      "Peace and hope",
+      "Danger and warning",
+      "Wealth and power"
+    ],
+    answer: 1,
+    feedback: "Symbolism assigns deeper meaning to an object, person, place, or event beyond its literal meaning. The dove is a widely recognized symbol of peace and hope, rooted in biblical texts and used across cultures and literature."
+  },
+  {
+    type: "Oxymoron",
+    standard: "CC.1.3.8.A",
+    question: "Which phrase is an oxymoron?",
+    excerpt: null,
+    options: [
+      "Crystal clear water",
+      "Deafening silence",
+      "Sharp as a tack",
+      "Sweet as honey"
+    ],
+    answer: 1,
+    feedback: "An oxymoron places two contradictory words side by side to create a new meaning. 'Deafening silence' contradicts itself — deafening means extremely loud, but silence means no sound. Options C and D are similes."
+  },
+  {
+    type: "Tone vs. Figurative Language",
+    standard: "CC.1.3.8.A",
+    question: "Read the excerpt. What does the figurative language reveal about the author's tone?",
+    excerpt: '"The city was a graveyard of broken promises. Every corner whispered of what could have been, and the silence clung to the streets like a shroud."',
+    options: [
+      "Optimistic and hopeful",
+      "Playful and lighthearted",
+      "Dark, sorrowful, and melancholy",
+      "Angry and bitter"
+    ],
+    answer: 2,
+    feedback: "The figurative language — 'graveyard,' 'silence clung like a shroud,' 'whispered' — all carry dark, death-adjacent imagery that creates a melancholy tone. Understanding tone requires analyzing the emotional weight of the figurative language choices."
+  },
+  {
+    type: "Analogy",
+    standard: "CC.1.3.8.A",
+    question: "Complete the analogy: A simile is to 'like or as' as a metaphor is to ___.",
+    excerpt: null,
+    options: [
+      "Exaggeration",
+      "Sound words",
+      "Direct comparison without 'like' or 'as'",
+      "A reference to history"
+    ],
+    answer: 2,
+    feedback: "An analogy shows the relationship between concepts. Both similes and metaphors compare unlike things, but similes use 'like' or 'as' while metaphors state a direct equivalence — 'X IS Y' — without those connecting words."
+  },
+  {
+    type: "Mixed Devices",
+    standard: "CC.1.3.8.A",
+    question: "The passage below contains multiple figurative devices. Which answer correctly identifies ALL devices present?",
+    excerpt: '"Marcus was a machine on the court — relentless, precise, unyielding. The crowd roared like thunder when he hit the buzzer-beater. He must have scored a billion points this season."',
+    options: [
+      "Only metaphor and simile",
+      "Metaphor ('a machine'), simile ('like thunder'), and hyperbole ('a billion points')",
+      "Metaphor, personification, and allusion",
+      "Simile, onomatopoeia, and irony"
+    ],
+    answer: 1,
+    feedback: "'A machine' = metaphor (direct comparison). 'Like thunder' = simile (comparison using like). 'A billion points' = hyperbole (exaggeration). Being able to identify multiple devices in a single passage is a key 8th grade skill under CC.1.3.8.A."
+  }
+];
+
+let current = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let skippedCount = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[current];
+  answered = false;
+
+  // Progress
+  document.getElementById('qLabel').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('qType').textContent = q.type;
+  document.getElementById('progressFill').style.width = `${((current + 1) / questions.length) * 100}%`;
+
+  // Card
+  document.getElementById('qTypeTag').textContent = q.type;
+  document.getElementById('standardTag').textContent = q.standard;
+  document.getElementById('questionText').textContent = q.question;
+
+  const ex = document.getElementById('excerptBlock');
+  if (q.excerpt) {
+    ex.textContent = q.excerpt;
+    ex.classList.remove('hidden');
+  } else {
+    ex.classList.add('hidden');
+  }
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectOption(i, btn);
+    grid.appendChild(btn);
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+
+  document.getElementById('nextBtn').disabled = true;
+  document.getElementById('skipBtn').disabled = false;
+
+  // Animate card
+  const card = document.getElementById('questionCard');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'slideUp 0.4s ease both';
+}
+
+function selectOption(idx, el) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const opts = document.querySelectorAll('.option');
+
+  opts.forEach(o => o.classList.add('disabled'));
+  el.classList.add('selected');
+
+  const fb = document.getElementById('feedbackBox');
+
+  if (idx === q.answer) {
+    correctCount++;
+    el.classList.add('correct');
+    el.classList.remove('selected');
+    fb.className = 'feedback correct-fb show';
+    fb.innerHTML = `<strong>✓ Correct!</strong>${q.feedback}`;
+  } else {
+    wrongCount++;
+    el.classList.add('wrong');
+    el.classList.remove('selected');
+    opts[q.answer].classList.add('correct');
+    fb.className = 'feedback wrong-fb show';
+    fb.innerHTML = `<strong>✗ Not quite.</strong>${q.feedback}`;
+    document.getElementById('questionCard').classList.add('shake');
+    setTimeout(() => document.getElementById('questionCard').classList.remove('shake'), 400);
+  }
+
+  updateScores();
+  document.getElementById('nextBtn').disabled = false;
+  document.getElementById('skipBtn').disabled = true;
+}
+
+function nextQuestion() {
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function skipQuestion() {
+  if (!answered) {
+    skippedCount++;
+    updateScores();
+  }
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function updateScores() {
+  document.getElementById('correctCount').textContent = correctCount;
+  document.getElementById('wrongCount').textContent = wrongCount;
+  document.getElementById('totalCount').textContent = correctCount + wrongCount;
+}
+
+function showResults() {
+  document.getElementById('quizArea').classList.add('hidden');
+  const panel = document.getElementById('resultsPanel');
+  panel.classList.add('show');
+
+  const pct = Math.round((correctCount / questions.length) * 100);
+  document.getElementById('resPct').textContent = pct + '%';
+  document.getElementById('resCor').textContent = correctCount;
+  document.getElementById('resWrong').textContent = wrongCount;
+  document.getElementById('resSkip').textContent = skippedCount;
+
+  let heading, msg;
+  if (pct >= 90) {
+    heading = 'Outstanding!';
+    msg = 'You have a strong command of figurative language. You can identify and analyze devices across complex texts — exactly what PA Standard CC.1.3.8.A expects.';
+  } else if (pct >= 75) {
+    heading = 'Solid Work!';
+    msg = 'You understand most figurative language devices. Review extended metaphor, allusion, and tone analysis to sharpen your skills before the next assessment.';
+  } else if (pct >= 60) {
+    heading = 'Keep Practicing';
+    msg = 'You have the foundation, but some devices are still tricky. Focus on distinguishing metaphor vs. simile vs. personification and how devices contribute to tone.';
+  } else {
+    heading = 'Time to Review';
+    msg = 'Figurative language takes practice. Start with the core devices (simile, metaphor, personification, hyperbole) and work your way up to tone and extended metaphor.';
+  }
+
+  document.getElementById('resHeading').textContent = heading;
+  document.getElementById('resMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  current = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  skippedCount = 0;
+  updateScores();
+  document.getElementById('resultsPanel').classList.remove('show');
+  document.getElementById('quizArea').classList.remove('hidden');
+  renderQuestion();
+}
+
+// Init
+renderQuestion();
+</script>
+</body>
+</html>
